@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: krishisetu
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.1"
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VITE_API_URL
+        value: /api
